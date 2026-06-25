@@ -152,7 +152,7 @@ async function coletarLeads(){
     );
 
     await page.goto(
-'https://www.transvias.com.br/transportadoras/estados/minas-gerais',
+'https://www.transvias.com.br/transportadoras/estados/ceara',
         {
             waitUntil:'networkidle2'
         }
