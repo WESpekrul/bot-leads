@@ -152,7 +152,7 @@ async function coletarLeads(){
     );
 
     await page.goto(
-'https://www.transvias.com.br/transportadoras/estados/ceara',
+'https://www.transvias.com.br/transportadoras/estados/amapa',
         {
             waitUntil:'networkidle2'
         }
