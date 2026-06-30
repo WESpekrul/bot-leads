@@ -96,10 +96,8 @@ async function processUrls(urls, outFile) {
 
 	await browser.close();
 
-	// garante pasta
 	if (!outFile) outFile = './output/leads_generic.xlsx';
-	await exportarExcel(results.map(({_url, ...rest}) => rest));
-	console.log(`Excel gerado em ${outFile}`);
+	await exportarExcel(results.map(({_url, ...rest}) => rest), outFile);
 }
 
 function parseArgs(argv) {

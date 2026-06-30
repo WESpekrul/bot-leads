@@ -1,9 +1,12 @@
 const ExcelJS = require('exceljs');
 const fs = require('fs');
+const path = require('path');
 
-async function exportarExcel(dados) {
-  if (!fs.existsSync('./output')) {
-    fs.mkdirSync('./output');
+async function exportarExcel(dados, outputPath = './output/leads_transvias.xlsx') {
+  const directory = path.dirname(outputPath);
+
+  if (!fs.existsSync(directory)) {
+    fs.mkdirSync(directory, { recursive: true });
   }
 
   const workbook = new ExcelJS.Workbook();
@@ -18,7 +21,7 @@ async function exportarExcel(dados) {
 
   dados.forEach(item => sheet.addRow(item));
 
-  await workbook.xlsx.writeFile('./output/leads_transvias.xlsx');
+  await workbook.xlsx.writeFile(outputPath);
 }
 
 module.exports = { exportarExcel };
